@@ -1,0 +1,46 @@
+const catalogs = {
+  'Cuidado capilar': {
+    subcategories: [
+      {name:'Shampoo', image:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80'},
+      {name:'Acondicionador', image:'https://images.unsplash.com/photo-1600612253971-422e7f7faeb6?auto=format&fit=crop&w=500&q=80'},
+      {name:'Productos para rizos', image:'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=500&q=80'}
+    ],
+    products: [
+      {name:'Shampoo hidratante', subcategory:'Shampoo', price:16, image:'photo-1608248543803-ba4f8c70ae0b'},
+      {name:'Shampoo fortalecedor', subcategory:'Shampoo', price:18, image:'photo-1600612253971-422e7f7faeb6'},
+      {name:'Acondicionador nutritivo', subcategory:'Acondicionador', price:17, image:'photo-1608248543803-ba4f8c70ae0b'},
+      {name:'Acondicionador reparador', subcategory:'Acondicionador', price:19, image:'photo-1600612253971-422e7f7faeb6'},
+      {name:'Crema definidora de rizos', subcategory:'Productos para rizos', price:15, image:'photo-1527799820374-dcf8d9d4a388'},
+      {name:'Activador de rizos', subcategory:'Productos para rizos', price:14, image:'photo-1608248543803-ba4f8c70ae0b'}
+    ]
+  },
+  'Skincare': {
+    subcategories:[{name:'Limpieza facial',image:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80'},{name:'Hidratación',image:'https://images.unsplash.com/photo-1600612253971-422e7f7faeb6?auto=format&fit=crop&w=500&q=80'},{name:'Mascarillas',image:'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80'}],
+    products:[{name:'Gel limpiador suave',subcategory:'Limpieza facial',price:14,image:'photo-1608248543803-ba4f8c70ae0b'},{name:'Crema hidratante',subcategory:'Hidratación',price:20,image:'photo-1600612253971-422e7f7faeb6'},{name:'Mascarilla revitalizante',subcategory:'Mascarillas',price:12,image:'photo-1601049541289-9b1b7bbbfe19'}]
+  },
+  'Geles': {subcategories:[{name:'Geles de baño',image:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=500&q=80'},{name:'Geles hidratantes',image:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80'}],products:[{name:'Gel de baño suave',subcategory:'Geles de baño',price:11,image:'photo-1608571423902-eed4a5ad8108'},{name:'Gel hidratante',subcategory:'Geles hidratantes',price:13,image:'photo-1608248543803-ba4f8c70ae0b'}]},
+  'Exfoliantes': {subcategories:[{name:'Exfoliantes corporales',image:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=500&q=80'},{name:'Exfoliantes faciales',image:'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80'}],products:[{name:'Exfoliante de azúcar',subcategory:'Exfoliantes corporales',price:12,image:'photo-1608571423902-eed4a5ad8108'},{name:'Exfoliante facial suave',subcategory:'Exfoliantes faciales',price:13,image:'photo-1601049541289-9b1b7bbbfe19'}]},
+  'Ropa interior': {subcategories:[{name:'Brasieres',image:'https://images.unsplash.com/photo-1596783074918-c84cb06531ca?auto=format&fit=crop&w=500&q=80'},{name:'Panties',image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80'},{name:'Conjuntos',image:'https://images.unsplash.com/photo-1596783074918-c84cb06531ca?auto=format&fit=crop&w=500&q=80'}],products:[{name:'Brasier esencial',subcategory:'Brasieres',price:22,image:'photo-1596783074918-c84cb06531ca'},{name:'Panty suave',subcategory:'Panties',price:10,image:'photo-1584917865442-de89df76afd3'},{name:'Conjunto clásico',subcategory:'Conjuntos',price:29,image:'photo-1596783074918-c84cb06531ca'}]}
+};
+const params=new URLSearchParams(location.search);
+const requested=params.get('categoria')||'Cuidado capilar';
+const catalog=catalogs[requested]||catalogs['Cuidado capilar'];
+const title=requested in catalogs?requested:'Cuidado capilar';
+const categoryTitle=document.querySelector('#category-title');
+const subcategoryList=document.querySelector('#subcategory-list');
+const productsGrid=document.querySelector('#category-product-grid');
+categoryTitle.textContent=title;
+document.title=`${title} — Marea Azul`;
+let currentFilter='Todos';
+function renderSubcategories(){
+  subcategoryList.innerHTML=catalog.subcategories.map(item=>`<button class="subcategory-card" data-subcategory="${item.name}"><span class="subcategory-photo" style="background-image:url('${item.image}')"></span><strong>${item.name}</strong></button>`).join('');
+}
+function renderProducts(){
+  const visible=currentFilter==='Todos'?catalog.products:catalog.products.filter(p=>p.subcategory===currentFilter);
+  document.querySelector('#subcategory-title').textContent=currentFilter==='Todos'?'Todos los productos':currentFilter;
+  document.querySelector('#result-count').textContent=`${visible.length} ${visible.length===1?'producto':'productos'}`;
+  productsGrid.innerHTML=visible.length?visible.map((p,index)=>`<a class="category-product" href="producto.html" data-product-index="${catalog.products.indexOf(p)}" aria-label="Ver ${p.name}"><div class="category-product-image"><img src="https://images.unsplash.com/${p.image}?auto=format&fit=crop&w=700&q=80" alt="${p.name}" loading="lazy"></div><p>${p.subcategory}</p><h3>${p.name}</h3><strong>$${p.price.toFixed(2)} USD</strong></a>`).join(''):'<p class="empty-products">Pronto tendremos productos en esta subcategoría.</p>';
+}
+subcategoryList.addEventListener('click',event=>{const card=event.target.closest('.subcategory-card');if(!card)return;currentFilter=card.dataset.subcategory;subcategoryList.querySelectorAll('.subcategory-card').forEach(item=>item.classList.toggle('selected',item===card));renderProducts();});
+productsGrid.addEventListener('click',event=>{const card=event.target.closest('[data-product-index]');if(!card)return;const product=catalog.products[Number(card.dataset.productIndex)];sessionStorage.setItem('marea-selected-product',JSON.stringify({...product,category:title}));});
+renderSubcategories();renderProducts();
