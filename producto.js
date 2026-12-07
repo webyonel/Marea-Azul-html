@@ -14,7 +14,7 @@ productPhoto.src=`https://images.unsplash.com/${product.image||fallbackProduct.i
 productPhoto.alt=product.name;
 const back=document.querySelector('.product-back');
 back.href=product.origin==='ofertas'?'ofertas.html':product.category?`categoria.html?categoria=${encodeURIComponent(product.category)}`:'productos.html';
-if(product.category==='Ropa interior'){
+if(product.category==='Clothing'){
   const picker=document.querySelector('#size-picker');
   const options=document.querySelector('#size-options');
   const sizes=product.sizes||['S','M','L','XL'];
@@ -22,8 +22,8 @@ if(product.category==='Ropa interior'){
   options.innerHTML=sizes.map((size,index)=>`<button type="button" class="size-option${index===0?' selected':''}" data-size="${size}">${size}</button>`).join('');
   options.addEventListener('click',event=>{const button=event.target.closest('.size-option');if(!button)return;options.querySelectorAll('.size-option').forEach(item=>item.classList.toggle('selected',item===button));});
 }
-const whatsAppMessage=`Hola, quisiera saber más sobre ${product.name}${product.category==='Ropa interior'?' (talla '+(product.sizes?.[0]||'')+')':''}.`;
+const whatsAppMessage=`Hola, quisiera saber más sobre ${product.name}${product.category==='Clothing'?' (talla '+(product.sizes?.[0]||'')+')':''}.`;
 document.querySelector('#whatsapp-link').href=`https://wa.me/?text=${encodeURIComponent(whatsAppMessage)}`;
-if(product.category==='Ropa interior'){
+if(product.category==='Clothing'){
   document.querySelector('#size-options').addEventListener('click',event=>{const button=event.target.closest('.size-option');if(!button)return;const message=`Hola, quisiera saber más sobre ${product.name} en talla ${button.dataset.size}.`;document.querySelector('#whatsapp-link').href=`https://wa.me/?text=${encodeURIComponent(message)}`;});
 }

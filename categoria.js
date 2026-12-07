@@ -1,5 +1,5 @@
 const catalogs = {
-  'Cuidado capilar': {
+  'Haircare': {
     subcategories: [
       {name:'Shampoo', image:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80'},
       {name:'Acondicionador', image:'https://images.unsplash.com/photo-1600612253971-422e7f7faeb6?auto=format&fit=crop&w=500&q=80'},
@@ -20,12 +20,13 @@ const catalogs = {
   },
   'Geles': {subcategories:[{name:'Geles de baño',image:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=500&q=80'},{name:'Geles hidratantes',image:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80'}],products:[{name:'Gel de baño suave',subcategory:'Geles de baño',price:11,image:'photo-1608571423902-eed4a5ad8108'},{name:'Gel hidratante',subcategory:'Geles hidratantes',price:13,image:'photo-1608248543803-ba4f8c70ae0b'}]},
   'Exfoliantes': {subcategories:[{name:'Exfoliantes corporales',image:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=500&q=80'},{name:'Exfoliantes faciales',image:'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80'}],products:[{name:'Exfoliante de azúcar',subcategory:'Exfoliantes corporales',price:12,image:'photo-1608571423902-eed4a5ad8108'},{name:'Exfoliante facial suave',subcategory:'Exfoliantes faciales',price:13,image:'photo-1601049541289-9b1b7bbbfe19'}]},
-  'Ropa interior': {subcategories:[{name:'Brasieres',image:'https://images.unsplash.com/photo-1596783074918-c84cb06531ca?auto=format&fit=crop&w=500&q=80'},{name:'Panties',image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80'},{name:'Conjuntos',image:'https://images.unsplash.com/photo-1596783074918-c84cb06531ca?auto=format&fit=crop&w=500&q=80'}],products:[{name:'Brasier esencial',subcategory:'Brasieres',price:22,image:'photo-1596783074918-c84cb06531ca'},{name:'Panty suave',subcategory:'Panties',price:10,image:'photo-1584917865442-de89df76afd3'},{name:'Conjunto clásico',subcategory:'Conjuntos',price:29,image:'photo-1596783074918-c84cb06531ca'}]}
+  'Clothing': {subcategories:[{name:'Brasieres',image:'https://images.unsplash.com/photo-1596783074918-c84cb06531ca?auto=format&fit=crop&w=500&q=80'},{name:'Panties',image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80'},{name:'Conjuntos',image:'https://images.unsplash.com/photo-1596783074918-c84cb06531ca?auto=format&fit=crop&w=500&q=80'}],products:[{name:'Brasier esencial',subcategory:'Brasieres',price:22,image:'photo-1596783074918-c84cb06531ca'},{name:'Panty suave',subcategory:'Panties',price:10,image:'photo-1584917865442-de89df76afd3'},{name:'Conjunto clásico',subcategory:'Conjuntos',price:29,image:'photo-1596783074918-c84cb06531ca'}]}
 };
+catalogs.Bodycare={subcategories:[...catalogs.Geles.subcategories,...catalogs.Exfoliantes.subcategories],products:[...catalogs.Geles.products,...catalogs.Exfoliantes.products]};
 const params=new URLSearchParams(location.search);
-const requested=params.get('categoria')||'Cuidado capilar';
-const catalog=catalogs[requested]||catalogs['Cuidado capilar'];
-const title=requested in catalogs?requested:'Cuidado capilar';
+const requested=params.get('categoria')||'Haircare';
+const catalog=catalogs[requested]||{subcategories:[],products:[]};
+const title=requested;
 const categoryTitle=document.querySelector('#category-title');
 const subcategoryList=document.querySelector('#subcategory-list');
 const productsGrid=document.querySelector('#category-product-grid');

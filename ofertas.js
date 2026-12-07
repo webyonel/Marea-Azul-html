@@ -1,10 +1,10 @@
 const offers=[
   {name:'Crema hidratante',category:'Skincare',subcategory:'Hidratación',price:16,oldPrice:20,image:'photo-1600612253971-422e7f7faeb6',description:'Una crema de textura ligera para hidratar y acompañar tu rutina diaria de cuidado facial.'},
-  {name:'Shampoo hidratante',category:'Cuidado capilar',subcategory:'Shampoo',price:13,oldPrice:16,image:'photo-1608248543803-ba4f8c70ae0b',description:'Limpieza suave e hidratación para que tu cabello se sienta fresco y cuidado.'},
-  {name:'Gel de baño suave',category:'Geles',subcategory:'Geles de baño',price:9,oldPrice:12,image:'photo-1608571423902-eed4a5ad8108',description:'Un gel delicado para convertir tu baño diario en un pequeño ritual de bienestar.'},
-  {name:'Exfoliante de azúcar',category:'Exfoliantes',subcategory:'Exfoliantes corporales',price:10,oldPrice:13,image:'photo-1601049541289-9b1b7bbbfe19',description:'Exfoliación corporal para dejar la piel suave y renovada.'}
+  {name:'Shampoo hidratante',category:'Haircare',subcategory:'Shampoo',price:13,oldPrice:16,image:'photo-1608248543803-ba4f8c70ae0b',description:'Limpieza suave e hidratación para que tu cabello se sienta fresco y cuidado.'},
+  {name:'Gel de baño suave',category:'Bath & Body Works',subcategory:'Geles de baño',price:9,oldPrice:12,image:'photo-1608571423902-eed4a5ad8108',description:'Un gel delicado para convertir tu baño diario en un pequeño ritual de bienestar.'},
+  {name:'Exfoliante de azúcar',category:'Bodycare',subcategory:'Exfoliantes corporales',price:10,oldPrice:13,image:'photo-1601049541289-9b1b7bbbfe19',description:'Exfoliación corporal para dejar la piel suave y renovada.'}
 ];
-const categories=['Todos','Skincare','Cuidado capilar','Geles','Exfoliantes'];
+const categories=['Todos','Skincare','Bodycare','Haircare','Bath & Body Works'];
 const filters=document.querySelector('#offer-filters');
 const grid=document.querySelector('#offers-grid');
 let activeCategory='Todos';
