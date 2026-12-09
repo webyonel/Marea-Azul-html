@@ -10,7 +10,7 @@ document.querySelector('#product-usd').textContent=`$${Number(product.price).toF
 const rate=Number(localStorage.getItem('marea-rate'))||320;
 document.querySelector('#product-cup').textContent=`${new Intl.NumberFormat('es-CU').format(Math.round(Number(product.price)*rate))} CUP`;
 document.querySelector('#product-description').textContent=product.description||`${product.name} es parte de nuestra selección de cuidado personal, escogida para acompañarte en tus rituales y momentos de bienestar. Escríbenos para conocer más sobre sus características y disponibilidad.`;
-productPhoto.src=`https://images.unsplash.com/${product.image||fallbackProduct.image}?auto=format&fit=crop&w=1200&q=85`;
+productPhoto.src=product.image?(/^(https?:|data:)/i.test(product.image)?product.image:`https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=1200&q=85`):`https://images.unsplash.com/${fallbackProduct.image}?auto=format&fit=crop&w=1200&q=85`;
 productPhoto.alt=product.name;
 const back=document.querySelector('.product-back');
 back.href=product.origin==='ofertas'?'ofertas.html':product.category?`categoria.html?categoria=${encodeURIComponent(product.category)}`:'productos.html';

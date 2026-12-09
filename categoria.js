@@ -27,6 +27,14 @@ const params=new URLSearchParams(location.search);
 const requested=params.get('categoria')||'Haircare';
 const catalog=catalogs[requested]||{subcategories:[],products:[]};
 const title=requested;
+const storedProducts=(()=>{try{return JSON.parse(localStorage.getItem('marea-admin-products'))}catch{return null}})();
+if(Array.isArray(storedProducts)){
+  catalog.products=storedProducts.filter(product=>product.category===title);
+  const subcategoryNames=[...new Set(catalog.products.map(product=>product.subcategory).filter(Boolean))];
+  if(subcategoryNames.length)catalog.subcategories=subcategoryNames.map(name=>{const product=catalog.products.find(item=>item.subcategory===name);return{name,image:product.image||''}});
+}
+const productImage=image=>!image?'':/^(https?:|data:)/i.test(image)?image:`https://images.unsplash.com/${image}?auto=format&fit=crop&w=700&q=80`;
+const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const categoryTitle=document.querySelector('#category-title');
 const subcategoryList=document.querySelector('#subcategory-list');
 const productsGrid=document.querySelector('#category-product-grid');
@@ -34,13 +42,13 @@ categoryTitle.textContent=title;
 document.title=`${title} — Marea Azul`;
 let currentFilter='Todos';
 function renderSubcategories(){
-  subcategoryList.innerHTML=catalog.subcategories.map(item=>`<button class="subcategory-card" data-subcategory="${item.name}"><span class="subcategory-photo" style="background-image:url('${item.image}')"></span><strong>${item.name}</strong></button>`).join('');
+  subcategoryList.innerHTML=catalog.subcategories.map(item=>`<button class="subcategory-card" data-subcategory="${escapeHTML(item.name)}"><span class="subcategory-photo" style="background-image:url('${escapeHTML(productImage(item.image))}')"></span><strong>${escapeHTML(item.name)}</strong></button>`).join('');
 }
 function renderProducts(){
   const visible=currentFilter==='Todos'?catalog.products:catalog.products.filter(p=>p.subcategory===currentFilter);
   document.querySelector('#subcategory-title').textContent=currentFilter==='Todos'?'Todos los productos':currentFilter;
   document.querySelector('#result-count').textContent=`${visible.length} ${visible.length===1?'producto':'productos'}`;
-  productsGrid.innerHTML=visible.length?visible.map((p,index)=>`<a class="category-product" href="producto.html" data-product-index="${catalog.products.indexOf(p)}" aria-label="Ver ${p.name}"><div class="category-product-image"><img src="https://images.unsplash.com/${p.image}?auto=format&fit=crop&w=700&q=80" alt="${p.name}" loading="lazy"></div><p>${p.subcategory}</p><h3>${p.name}</h3><strong>$${p.price.toFixed(2)} USD</strong></a>`).join(''):'<p class="empty-products">Pronto tendremos productos en esta subcategoría.</p>';
+  productsGrid.innerHTML=visible.length?visible.map(p=>`<a class="category-product" href="producto.html" data-product-index="${catalog.products.indexOf(p)}" aria-label="Ver ${escapeHTML(p.name)}"><div class="category-product-image"><img src="${escapeHTML(productImage(p.image))}" alt="${escapeHTML(p.name)}" loading="lazy"></div><p>${escapeHTML(p.subcategory||title)}</p><h3>${escapeHTML(p.name)}</h3><strong>$${Number(p.price).toFixed(2)} USD</strong></a>`).join(''):'<p class="empty-products">Pronto tendremos productos en esta subcategoría.</p>';
 }
 subcategoryList.addEventListener('click',event=>{const card=event.target.closest('.subcategory-card');if(!card)return;currentFilter=card.dataset.subcategory;subcategoryList.querySelectorAll('.subcategory-card').forEach(item=>item.classList.toggle('selected',item===card));renderProducts();});
 productsGrid.addEventListener('click',event=>{const card=event.target.closest('[data-product-index]');if(!card)return;const product=catalog.products[Number(card.dataset.productIndex)];sessionStorage.setItem('marea-selected-product',JSON.stringify({...product,category:title}));});

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b3d">
+  <title>Administración — Marea Azul</title>
+  <link rel="icon" type="image/jpeg" href="logos/logo.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <main class="login-screen" id="login-screen">
+    <form class="login-card" id="login-form">
+      <a href="index.html" class="admin-logo"><img src="logos/mareaazul.png" alt="Marea Azul"></a>
+      <p class="admin-eyebrow">ESPACIO PRIVADO</p>
+      <h1>Bienvenida</h1>
+      <label>Email<input name="email" type="text" autocomplete="username" placeholder="Tu email" required></label>
+      <label>Contraseña<input name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required></label>
+      <button class="admin-button" type="submit">ENTRAR AL PANEL <span>↗</span></button>
+      <small>Vista de demostración: puedes acceder con cualquier email y contraseña.</small>
+    </form>
+  </main>
+  <div class="admin-app" id="admin-app" hidden>
+    <aside class="admin-sidebar">
+      <a href="index.html" class="admin-logo"><img src="logos/mareaazul.png" alt="Marea Azul"></a>
+      <p class="admin-eyebrow">ADMINISTRACIÓN</p>
+      <nav class="admin-nav" aria-label="Secciones del panel">
+        <button class="admin-nav-item active" data-panel="products-panel">Productos</button>
+        <button class="admin-nav-item" data-panel="offers-panel">Ofertas</button>
+        <button class="admin-nav-item" data-panel="appearance-panel">Apariencia</button>
+      </nav>
+      <button class="logout-button" id="logout-button">Cerrar sesión</button>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-topbar"><div><p class="admin-eyebrow">MAREA AZUL · PANEL</p><h1 id="panel-heading">Productos</h1></div><a href="index.html" target="_blank" rel="noopener" class="view-site">Ver tienda ↗</a></header>
+      <section class="admin-panel-section active" id="products-panel">
+        <div class="admin-section-heading"><div><h2>Catálogo</h2><p>Crea y administra productos organizados por categoría.</p></div><button class="admin-button small" id="new-product-button">＋ Nuevo producto</button></div>
+        <div class="admin-modal" id="product-modal" hidden>
+        <form class="admin-form product-editor" id="product-form" role="dialog" aria-modal="true" aria-labelledby="product-form-title">
+          <input type="hidden" name="id">
+          <div class="form-title-row"><h3 id="product-form-title">Nuevo producto</h3><button type="button" class="text-button" id="cancel-product">Cancelar</button></div>
+          <div class="admin-form-grid">
+            <label>Nombre<input name="name" required></label>
+            <label>Categoría<select name="category" required></select></label>
+            <label>Subcategoría<input name="subcategory" placeholder="Ej. Hidratación"></label>
+            <label>Precio (USD)<input name="price" type="number" min="0" step="0.01" required></label>
+            <label class="wide">Descripción<textarea name="description" rows="3"></textarea></label>
+            <label>Foto del producto<input name="image" type="file" accept="image/*"><small>Si editas, puedes dejarlo vacío para conservar la foto actual.</small></label>
+            <label>Tallas disponibles<input name="sizes" placeholder="S, M, L, XL (opcional)"></label>
+          </div>
+          <button class="admin-button" type="submit">GUARDAR PRODUCTO</button>
+        </form>
+        </div>
+        <div class="product-groups" id="product-groups"></div>
+      </section>
+      <section class="admin-panel-section" id="offers-panel">
+        <div class="admin-section-heading"><div><h2>Ofertas</h2><p>Elige un producto existente y define su precio rebajado.</p></div></div>
+        <form class="admin-form offer-editor" id="offer-form">
+          <label>Producto<select name="productId" id="offer-product" required></select></label>
+          <label>Nuevo precio (USD)<input name="salePrice" id="sale-price" type="number" min="0" step="0.01" required></label>
+          <div class="discount-preview" id="discount-preview">El descuento aparecerá aquí</div>
+          <button class="admin-button" type="submit">PUBLICAR OFERTA</button>
+        </form>
+        <div class="admin-offers-list" id="admin-offers-list"></div>
+      </section>
+      <section class="admin-panel-section" id="appearance-panel">
+        <div class="admin-section-heading"><div><h2>Imagen y eslogan</h2><p>Personaliza el hero de Inicio y el fondo de Productos.</p></div></div>
+        <form class="admin-form appearance-form" id="appearance-form">
+          <h3>Hero de Inicio</h3>
+          <label>Frase principal<input name="heroPrefix" placeholder="El placer de"></label>
+          <label>Frase destacada<input name="heroHighlight" placeholder="elegirte"></label>
+          <label>Final del eslogan<input name="heroSuffix" placeholder="todos los días."></label>
+          <label>Foto del hero<input name="heroImage" type="file" accept="image/*"></label>
+          <label>Tasa de cambio (CUP por 1 USD)<input name="exchangeRate" type="number" min="1" step="1" placeholder="320"></label>
+          <hr>
+          <h3>Fondo de Productos</h3>
+          <label>Foto de fondo<input name="categoryImage" type="file" accept="image/*"></label>
+          <button class="admin-button" type="submit">GUARDAR APARIENCIA</button>
+        </form>
+        <div class="appearance-previews"><figure><img id="hero-preview" alt="Vista previa del hero"><figcaption>Hero de Inicio</figcaption></figure><figure><img id="category-preview" alt="Vista previa del fondo de productos"><figcaption>Fondo de Productos</figcaption></figure></div>
+      </section>
+    </main>
+  </div>
+  <div class="admin-toast" id="admin-toast" role="status"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
